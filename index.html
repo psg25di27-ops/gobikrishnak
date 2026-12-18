@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muhilan’s Christmas & New Year 2027</title>
+<meta name="claude:search" content="A playful Christmas and New Year 2027 web app by Muhilan. Visitors play a string of musical lights, answer a short step-by-step questionnaire, record a voice note, spin a gift tree and get a greeting card image. Has a live countdown, falling snow, day and night themes and a PIN-locked local admin view.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f7fa;--ink:#10202e;--mut:#4a6072;--card:#ffffffd9;--line:#10202e24;--lamp:#b36b00;--berry:#c8213f;--pine:#17634e;--field:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1422;--ink:#eaf3f8;--mut:#9fb5c5;--card:#12243aeb;--line:#ffffff26;--lamp:#ffc15e;--berry:#ff6a86;--pine:#5fdcb4;--field:#0c1a2b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1422;--ink:#eaf3f8;--mut:#9fb5c5;--card:#12243aeb;--line:#ffffff26;--lamp:#ffc15e;--berry:#ff6a86;--pine:#5fdcb4;--field:#0c1a2b;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Bricolage Grotesque",system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+canvas#fx,canvas#conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+canvas#fx{z-index:0}canvas#conf{z-index:20}
+.wire{position:relative;z-index:2;display:flex;justify-content:space-between;padding:0 14px;height:62px;border-bottom:2px solid var(--line);border-radius:0 0 50% 50%/0 0 22px 22px;margin:0 -10px}
+.bulb{width:22px;height:30px;margin-top:14px;border:0;border-radius:50% 50% 55% 55%;cursor:pointer;background:var(--c);box-shadow:0 0 14px var(--c);animation:tw 2.6s ease-in-out infinite;animation-delay:var(--d)}
+.bulb:active{transform:scale(.8)}.bulb:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@keyframes tw{50%{opacity:.45}}
+main{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:10px 16px 56px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 0}
+.brand{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:18px}
+.tools{display:flex;gap:6px}
+.ib{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;min-width:42px;height:42px;font:inherit;font-size:15px;cursor:pointer;padding:0 12px}
+.ib[aria-pressed="false"]{opacity:.5}
+.ib:focus-visible,.btn:focus-visible,.choice:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+.hero{padding:34px 0 18px}
+.hero h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(40px,10vw,76px);line-height:.98;letter-spacing:-.02em;margin:0 0 14px}
+.hero h1 em{display:block;font-style:italic;color:var(--berry)}
+.ta{font-size:20px;color:var(--pine);margin:0 0 6px;font-weight:600}
+.lead{max-width:46ch;color:var(--mut);margin:0 0 22px}
+.count{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 24px}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.cd b{display:block;font-family:Fraunces,Georgia,serif;font-size:clamp(20px,5.4vw,30px);font-variant-numeric:tabular-nums;line-height:1.1}
+.cd span{font-size:13px;color:var(--mut)}
+.btn{border:0;border-radius:14px;padding:14px 22px;min-height:48px;background:var(--berry);color:#fff;font:800 15px "Bricolage Grotesque",sans-serif;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin:16px 0;backdrop-filter:blur(8px)}
+.card h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:26px;line-height:1.15;margin:0 0 6px}
+.muted{color:var(--mut);font-size:14px;margin:0 0 14px}
+.f{margin:16px 0}.f label{display:block;font-weight:600;margin-bottom:6px}
+input[type=text],input[type=password],input[type=search],textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;background:var(--field);color:var(--ink);font:inherit}
+textarea{min-height:92px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}
+.choice{display:flex;align-items:center;gap:10px;text-align:left;border:1.5px solid var(--line);background:var(--field);color:var(--ink);border-radius:14px;padding:11px 12px;font:600 14px "Bricolage Grotesque",sans-serif;cursor:pointer}
+.choice .e{font-size:26px;line-height:1}
+.choice.on{border-color:var(--pine);background:color-mix(in srgb,var(--pine) 16%,var(--field));box-shadow:inset 0 0 0 1px var(--pine)}
+.choice.on::after{content:"✓";margin-left:auto;color:var(--pine);font-weight:800}
+.prog{display:flex;gap:6px;margin-bottom:6px}.prog i{flex:1;height:6px;border-radius:4px;background:var(--line)}.prog i.d{background:var(--pine)}
+.step{display:none}.step.on{display:block}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.err{color:var(--berry);font-weight:600;font-size:14px;min-height:20px;margin:10px 0 0}
+.hidden{display:none!important}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.boxes{display:flex;gap:10px;justify-content:center;margin:18px 0}
+.box{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:var(--field);border:1.5px solid var(--line)}
+.box.mid{border-color:var(--lamp)}
+.spin .box{animation:sp .4s linear infinite}@keyframes sp{50%{transform:translateY(-8px) rotate(8deg)}}
+.reveal{font-family:Fraunces,Georgia,serif;font-size:30px;line-height:1.15;color:var(--berry);margin:10px 0}
+.center{text-align:center}.center .row{justify-content:center}
+#cardCv{width:100%;max-width:520px;border-radius:16px;border:1px solid var(--line);margin-top:14px}
+.ent{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--field);font-size:14px}
+.ent b{font-size:15px}.bar2{height:10px;border-radius:5px;background:var(--lamp);margin:3px 0}
+.stat{display:grid;grid-template-columns:110px 1fr 24px;gap:8px;align-items:center;font-size:13px}
+pre#out{white-space:pre-wrap;word-break:break-all;max-height:200px;overflow:auto;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12px}
+.foot{text-align:center;color:var(--mut);font-size:13px;padding:26px 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas><canvas id="conf" aria-hidden="true"></canvas>
+<div class="wire" id="wire" role="group" aria-label="String lights. Press a light to play a note"></div>
+<main>
+<div class="bar"><span class="brand">Muhilan’s Christmas</span>
+<div class="tools"><button class="ib" id="tSound" aria-pressed="true" title="Sound" aria-label="Sound">🔔</button><button class="ib" id="tSnow" aria-pressed="true" title="Snow" aria-label="Snow">❄️</button><button class="ib" id="tTheme" title="Switch day or night" aria-label="Switch theme">🌓</button><button class="ib" id="adminLink">Admin</button></div></div>
+
+<section class="hero" id="welcome">
+<p class="ta">இனிய கிறிஸ்துமஸ் நல்வாழ்த்துக்கள்</p>
+<h1>Merry Christmas,<em>and a bright 2027.</em></h1>
+<p class="lead">Press the lights above to play a tune. Then tell me a few things, record a voice note and spin the tree to open your gift.</p>
+<div class="count"><div class="cd"><b id="cdX">—</b><span>until Christmas Day</span></div><div class="cd"><b id="cdN">—</b><span>until New Year 2027</span></div></div>
+<div class="row"><button class="btn" id="startBtn">Open my Christmas world</button><button class="btn alt" id="jingle">Play a jingle</button></div>
+</section>
+
+<form id="giftForm" class="card hidden" novalidate>
+<div class="prog" id="prog" aria-hidden="true"></div><p class="muted" id="stepLbl"></p>
+<div class="step on">
+<h2>Who are you?</h2><p class="muted">Tell me your name, then pick a gift for me.</p>
+<div class="f"><label for="name">Your name</label><input type="text" id="name" maxlength="45" autocomplete="given-name"></div>
+<div class="f"><label>A gift for Muhilan</label><div class="grid" id="mg"></div></div>
+<div class="f"><label for="mgo">Or suggest your own</label><input type="text" id="mgo" maxlength="60" placeholder="Optional"></div></div>
+<div class="step"><h2>About me</h2><p class="muted">Be honest. I can take it.</p>
+<div class="f"><label for="about">What kind of person am I?</label><textarea id="about" placeholder="A small paragraph is perfect"></textarea></div>
+<div class="f"><label for="song">A song for me</label><input type="text" id="song" placeholder="Song name and artist"></div>
+<div class="f"><label for="who">Unakku naan yaaru?</label><textarea id="who" placeholder="Sollunga, honest-ah"></textarea></div></div>
+<div class="step"><h2>Choose your gift</h2><p class="muted">Pick one. The tree keeps it hidden until you spin.</p>
+<div class="grid" id="gg"></div>
+<div class="f"><label for="og">Or write another idea</label><input type="text" id="og" maxlength="60" placeholder="Optional"></div></div>
+<div class="step"><h2>Your voice and your taste</h2><p class="muted">Record a short tune or message. It stays on this device.</p>
+<div class="row"><button type="button" class="btn alt" id="rec">Start recording</button><button type="button" class="btn alt" id="stp" disabled>Stop</button></div>
+<p class="muted" id="recSt" style="margin-top:8px">Your browser will ask for microphone access.</p><audio id="aud" controls class="hidden" style="width:100%"></audio>
+<div class="f"><label for="fav">Who do you like most, apart from your parents?</label><input type="text" id="fav" placeholder="A friend, someone special, a celebrity"></div>
+<div class="f"><label>What do you like?</label><div class="grid" id="lk"></div></div></div>
+<div class="step"><h2>Last words</h2>
+<div class="f"><label for="msg">Anything else you want to tell me?</label><textarea id="msg"></textarea></div>
+<label class="muted"><input type="checkbox" id="consent"> I understand my answers are saved only in this browser on this device.</label></div>
+<p class="err" id="err" role="alert"></p>
+<div class="nav"><button type="button" class="btn alt" id="back">Back</button><button type="button" class="btn" id="next">Next</button></div>
+</form>
+
+<section id="treeReveal" class="card center hidden">
+<div style="font-size:64px">🎄</div><h2 id="tt">Your tree is ready</h2><p class="muted">Five boxes, one gift. Spin to open it.</p>
+<div class="boxes" id="boxes"><div class="box">🎁</div><div class="box">🎀</div><div class="box mid">🎁</div><div class="box">⭐</div><div class="box">🎄</div></div>
+<button class="btn" id="spinBtn">Spin the tree</button><div id="res" aria-live="polite"></div>
+<div id="cardWrap" class="hidden"><canvas id="cardCv" width="900" height="560"></canvas><p class="muted">Press and hold (or right-click) the card to save it as an image.</p></div>
+<div class="row" style="margin-top:14px"><button class="btn alt" id="mkCard">Make my greeting card</button><button class="btn alt" id="shAns">View my answers</button><button class="btn alt" id="again">Start again</button></div>
+</section>
+<section id="answersView" class="card hidden"><h2>Your answers</h2><div id="ansTxt" class="muted"></div><button class="btn alt" id="cpAns">Copy my answers</button></section>
+
+<section id="admin" class="card hidden"><h2>Admin</h2>
+<div id="gate"><p class="muted">Enter the PIN. This is a convenience lock, not real security: entries live only in this browser.</p><div class="row"><input type="password" id="pin" inputmode="numeric" maxlength="12" style="max-width:180px" aria-label="PIN"><button class="btn" id="unlock">Unlock</button></div><p class="err" id="pinErr"></p></div>
+<div id="panel" class="hidden">
+<div class="f"><input type="search" id="q" placeholder="Search entries" aria-label="Search entries"></div><div id="stats"></div>
+<div class="row"><button class="btn alt" id="exJ">Show JSON</button><button class="btn alt" id="exC">Show CSV</button><button class="btn alt" id="cpOut">Copy</button><button class="btn alt" id="lock">Lock</button><button class="btn alt" id="clr">Delete all</button></div>
+<pre id="out" class="hidden"></pre><div id="list"></div></div></section>
+<div class="foot">Made by Muhilan · Christmas 2026 and New Year 2027</div>
+</main>
+<script>
+const $=id=>document.getElementById(id),KEY="muhilChristmasEntries",ADMIN_PIN="2027";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const G=[["🧸","Teddy Toy"],["🍛","Briyani"],["🐴","Horse Toy"],["💄","Makeup Kit"],["🏎️","RC Car"],["🎧","Headphones"],["⌚","Smart Watch"],["🎮","Gaming Controller"],["👟","Sneakers"],["🎒","Aesthetic Bag"],["📸","Mini Camera"],["🪆","Cute Plushie"],["📚","Books"],["🌷","Flower Bouquet"],["🎁","Surprise Gift"]];
+const MG=[["🎧","Headphones"],["⌚","Watch"],["👕","T-shirt"],["📚","Book"],["🍫","Chocolates"],["🧸","Teddy"],["🎮","Gaming gift"],["🌷","Flowers"],["🎁","Surprise gift"]];
+const LK=[["🧸","Teddy toy"],["🍛","Briyani"],["🐴","Horse toy"],["💄","Makeup kit"],["🏎️","RC car"],["🎧","Music"],["🎬","Movies"],["🎮","Gaming"],["📸","Photography"],["🌸","Flowers"],["🍫","Chocolates"],["⚽","Sports"]];
+const sel={mg:"",gg:""};
+function mk(id,items,multi){const r=$(id);items.forEach(([e,l])=>{const b=document.createElement("button");b.type="button";b.className="choice";b.dataset.l=l;b.setAttribute("aria-pressed","false");b.innerHTML=`<span class="e">${e}</span>${esc(l)}`;b.onclick=()=>{if(multi){b.classList.toggle("on")}else{r.querySelectorAll(".choice").forEach(x=>{x.classList.remove("on");x.setAttribute("aria-pressed","false")});b.classList.add("on");sel[id]=l}b.setAttribute("aria-pressed",b.classList.contains("on"))};r.appendChild(b)})}
+mk("mg",MG);mk("gg",G);mk("lk",LK,true);
+const getE=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch{return[]}};
+const setE=x=>{try{localStorage.setItem(KEY,JSON.stringify(x));return true}catch{return false}};
+let snd=true,ac;
+function tone(f,t=0,d=.28){if(!snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.16,n+.02);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+d+.05)}catch{}}
+const NE=329.63,NG=392,NC=261.63,ND=293.66;
+function jingle(){[[NE,0],[NE,.3],[NE,.6],[NE,.9],[NE,1.2],[NE,1.5],[NE,1.8],[NG,2.1],[NC,2.4],[ND,2.7],[NE,3]].forEach(([f,t])=>tone(f,t,.26))}
+const pent=[261.63,293.66,329.63,392,440,523.25,587.33],cols=["#ff4d6d","#ffc15e","#3ddc97","#6fc3ff"];
+for(let i=0;i<16;i++){const b=document.createElement("button");b.className="bulb";b.setAttribute("aria-label","Light "+(i+1));b.style.setProperty("--c",cols[i%4]);b.style.setProperty("--d",(i*.3)+"s");b.onclick=()=>tone(pent[i%7]*(i>6?2:1),0,.4);$("wire").appendChild(b)}
+$("jingle").onclick=jingle;
+$("tSound").onclick=e=>{snd=!snd;e.currentTarget.setAttribute("aria-pressed",snd)};
+$("tSnow").onclick=e=>{snowOn=!snowOn;e.currentTarget.setAttribute("aria-pressed",snowOn)};
+$("tTheme").onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dark?"light":"dark"};
+function cd(){const now=new Date(),f=t=>{const ms=t-now;if(ms<=0)return"It’s here 🎉";const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;return`${d}d ${String(h).padStart(2,"0")}h ${String(m).padStart(2,"0")}m ${String(s).padStart(2,"0")}s`};$("cdX").textContent=f(new Date(2026,11,25));$("cdN").textContent=f(new Date(2027,0,1))}
+cd();setInterval(cd,1000);
+const fx=$("fx"),cx=fx.getContext("2d"),cf=$("conf"),cc=cf.getContext("2d");let snowOn=!matchMedia("(prefers-reduced-motion:reduce)").matches,W,H,wind=0,flakes=[],bits=[];
+if(!snowOn)$("tSnow").setAttribute("aria-pressed","false");
+function rs(){W=fx.width=cf.width=innerWidth;H=fx.height=cf.height=innerHeight}rs();addEventListener("resize",rs);
+for(let i=0;i<110;i++)flakes.push({x:Math.random()*2e3,y:Math.random()*1e3,r:Math.random()*2.6+.8,v:Math.random()*.8+.4,p:Math.random()*6});
+addEventListener("pointermove",e=>{wind=(e.clientX/W-.5)*3});
+function loop(){cx.clearRect(0,0,W,H);if(snowOn){const dark=getComputedStyle(document.body).backgroundColor.match(/\d+/)[0]<80;flakes.forEach(f=>{f.y+=f.v;f.p+=.02;f.x+=Math.sin(f.p)*.4+wind;if(f.y>H){f.y=-5;f.x=Math.random()*W}if(f.x>W)f.x=0;if(f.x<0)f.x=W;cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fillStyle=dark?"#bcd9ef":"#ffffff";cx.globalAlpha=.9;cx.fill();if(!dark){cx.strokeStyle="#7aa6c4";cx.globalAlpha=.5;cx.stroke()}});cx.globalAlpha=1}
+cc.clearRect(0,0,W,H);bits=bits.filter(b=>b.y<H+20);bits.forEach(b=>{b.vy+=.12;b.x+=b.vx;b.y+=b.vy;b.a+=b.w;cc.save();cc.translate(b.x,b.y);cc.rotate(b.a);cc.fillStyle=b.c;cc.fillRect(-4,-2,8,4);cc.restore()});requestAnimationFrame(loop)}loop();
+function boom(){for(let i=0;i<140;i++)bits.push({x:W/2,y:H/3,vx:(Math.random()-.5)*12,vy:-Math.random()*10-2,a:0,w:(Math.random()-.5)*.4,c:cols[i%4]})}
+let rc,chunks=[],voice="";
+$("rec").onclick=async()=>{try{const s=await navigator.mediaDevices.getUserMedia({audio:true});rc=new MediaRecorder(s);chunks=[];rc.ondataavailable=e=>e.data.size&&chunks.push(e.data);rc.onstop=()=>{const bl=new Blob(chunks,{type:rc.mimeType||"audio/webm"});$("aud").src=URL.createObjectURL(bl);$("aud").classList.remove("hidden");s.getTracks().forEach(t=>t.stop());if(bl.size<1.2e6){const fr=new FileReader();fr.onload=()=>{voice=fr.result;$("recSt").textContent="Recording ready. It will be saved with your answers."};fr.readAsDataURL(bl)}else{voice="";$("recSt").textContent="Recording ready, but too long to save. Keep it under about 30 seconds."}};rc.start();$("rec").disabled=true;$("stp").disabled=false;$("recSt").textContent="Recording…"}catch{$("recSt").textContent="Microphone unavailable or blocked. You can continue without it."}};
+$("stp").onclick=()=>{if(rc&&rc.state!=="inactive")rc.stop();$("rec").disabled=false;$("stp").disabled=true};
+const steps=[...document.querySelectorAll(".step")];let si=0,cur=null;
+$("prog").innerHTML=steps.map(()=>"<i></i>").join("");
+function show(i){si=i;steps.forEach((s,k)=>s.classList.toggle("on",k===i));[...$("prog").children].forEach((p,k)=>p.classList.toggle("d",k<=i));$("stepLbl").textContent=`Step ${i+1} of ${steps.length}`;$("back").style.visibility=i?"visible":"hidden";$("next").textContent=i===steps.length-1?"Save and unlock the tree":"Next";$("err").textContent="";scrollTo({top:0,behavior:"smooth"})}
+function valid(){const e=m=>($("err").textContent=m,false);if(si===0){if(!$("name").value.trim())return e("Type your name to continue.");if(!($("mgo").value.trim()||sel.mg))return e("Pick a gift for Muhilan, or suggest your own.")}if(si===1&&!$("about").value.trim())return e("Write a few words about Muhilan.");if(si===2&&!($("og").value.trim()||sel.gg))return e("Choose your gift, or write another idea.");if(si===4&&!$("consent").checked)return e("Tick the box to save your answers.");return true}
+$("startBtn").onclick=()=>{$("welcome").classList.add("hidden");$("giftForm").classList.remove("hidden");show(0);tone(523,0,.3);tone(659,.12,.3)};
+$("back").onclick=()=>si&&show(si-1);
+$("next").onclick=()=>{if(!valid())return;if(si<steps.length-1)return show(si+1);save()};
+function save(){cur={id:Date.now(),name:$("name").value.trim(),giftForMuhilan:$("mgo").value.trim()||sel.mg,about:$("about").value.trim(),song:$("song").value.trim(),who:$("who").value.trim(),gift:$("og").value.trim()||sel.gg,favouritePerson:$("fav").value.trim(),likes:[...$("lk").querySelectorAll(".on")].map(x=>x.dataset.l),message:$("msg").value.trim(),voice,createdAt:new Date().toLocaleString()};const a=getE();a.push(cur);if(!setE(a)){a[a.length-1]={...cur,voice:""};setE(a)}
+$("giftForm").classList.add("hidden");$("treeReveal").classList.remove("hidden");$("tt").textContent=`${cur.name}, your tree is ready`;scrollTo({top:0,behavior:"smooth"})}
+const em=["🎁","🎀","🎄","⭐","🔔"],ico=g=>(G.find(x=>x[1]===g)||["🎁"])[0];
+$("spinBtn").onclick=()=>{if(!cur)return;const bx=[...$("boxes").children];$("spinBtn").disabled=true;$("res").innerHTML="";$("boxes").classList.add("spin");let n=0;const t=setInterval(()=>{bx.forEach(b=>b.textContent=em[Math.random()*5|0]);tone(pent[n%7],0,.12);if(++n>=18){clearInterval(t);$("boxes").classList.remove("spin");bx.forEach((b,i)=>b.textContent=i===2?ico(cur.gift):em[i]);$("res").innerHTML=`<div class="reveal">Your gift: ${esc(cur.gift)}</div><p class="muted">Merry Christmas, ${esc(cur.name)}! Thank you for playing along.</p>`;$("spinBtn").disabled=false;boom();jingle();mkCard()}},120)};
+function mkCard(){const x=$("cardCv").getContext("2d"),g=x.createLinearGradient(0,0,900,560);g.addColorStop(0,"#0f2a3d");g.addColorStop(1,"#17634e");x.fillStyle=g;x.fillRect(0,0,900,560);x.fillStyle="#ffffff66";for(let i=0;i<70;i++){x.beginPath();x.arc((i*137)%900,(i*89)%560,1+i%3,0,7);x.fill()}
+x.textAlign="center";x.fillStyle="#ffc15e";x.font="600 30px Georgia,serif";x.fillText("Merry Christmas & Happy New Year 2027",450,90);x.font="110px serif";x.fillText(ico(cur.gift),450,250);x.fillStyle="#fff";x.font="italic 600 58px Georgia,serif";x.fillText(cur.name,450,340,800);x.font="26px Georgia,serif";x.fillStyle="#d7ecf5";x.fillText("Your gift: "+cur.gift,450,400,800);x.fillStyle="#ff9fb3";x.font="22px Georgia,serif";x.fillText("With love, Muhilan",450,500);$("cardWrap").classList.remove("hidden")}
+$("mkCard").onclick=()=>{if(cur){mkCard();$("cardWrap").scrollIntoView({behavior:"smooth"})}};
+const L={giftForMuhilan:"Gift for Muhilan",about:"About Muhilan",song:"Song suggestion",who:"Unakku naan yaaru",gift:"Your gift",favouritePerson:"Favourite person",likes:"Things you like",message:"Message"};
+const val=k=>(Array.isArray(cur[k])?cur[k].join(", "):cur[k])||"—";
+$("shAns").onclick=()=>{if(!cur)return;$("ansTxt").innerHTML=`<p><b>Name:</b> ${esc(cur.name)}</p>`+Object.entries(L).map(([k,v])=>`<p><b>${v}:</b> ${esc(val(k))}</p>`).join("");$("answersView").classList.remove("hidden");$("answersView").scrollIntoView({behavior:"smooth"})};
+function copy(t,btn){const o=btn.textContent,done=m=>{btn.textContent=m;setTimeout(()=>btn.textContent=o,1800)};try{navigator.clipboard.writeText(t).then(()=>done("Copied"),()=>done("Copy blocked: select the text"))}catch{done("Copy blocked: select the text")}}
+$("cpAns").onclick=e=>cur&&copy("Name: "+cur.name+"\n"+Object.entries(L).map(([k,v])=>v+": "+val(k)).join("\n"),e.currentTarget);
+$("again").onclick=()=>{cur=null;voice="";sel.mg=sel.gg="";["treeReveal","answersView","cardWrap"].forEach(i=>$(i).classList.add("hidden"));$("res").innerHTML="";$("giftForm").reset();document.querySelectorAll(".choice.on").forEach(x=>x.classList.remove("on"));$("aud").classList.add("hidden");$("recSt").textContent="Your browser will ask for microphone access.";$("giftForm").classList.remove("hidden");show(0)};
+let unlocked=false,outTxt="";
+$("adminLink").onclick=()=>{$("admin").classList.toggle("hidden");if(!$("admin").classList.contains("hidden")){if(unlocked)render();setTimeout(()=>$("admin").scrollIntoView({behavior:"smooth"}),40)}};
+$("unlock").onclick=()=>{if($("pin").value===ADMIN_PIN){unlocked=true;$("gate").classList.add("hidden");$("panel").classList.remove("hidden");$("pin").value="";$("pinErr").textContent="";render()}else $("pinErr").textContent="Wrong PIN. Try again."};
+$("pin").onkeydown=e=>e.key==="Enter"&&$("unlock").click();
+$("lock").onclick=()=>{unlocked=false;$("panel").classList.add("hidden");$("gate").classList.remove("hidden")};
+$("q").oninput=render;
+function render(){const all=getE(),q=$("q").value.toLowerCase(),a=all.filter(e=>!q||JSON.stringify({...e,voice:""}).toLowerCase().includes(q)),cnt={};all.forEach(e=>cnt[e.gift]=(cnt[e.gift]||0)+1);const top=Object.entries(cnt).sort((x,y)=>y[1]-x[1]).slice(0,5),mx=top[0]?top[0][1]:1;
+$("stats").innerHTML=`<p class="muted">${all.length} ${all.length===1?"entry":"entries"} saved in this browser. Most picked gifts:</p>`+top.map(([g,n])=>`<div class="stat"><span>${esc(g)}</span><div class="bar2" style="width:${n/mx*100}%"></div><b>${n}</b></div>`).join("");
+$("list").innerHTML=a.length?a.map(e=>`<div class="ent"><b>${esc(e.name)}</b> <span class="muted">${esc(e.createdAt)}</span><br>Gift for Muhilan: ${esc(e.giftForMuhilan||"—")}<br>Gift they chose: ${esc(e.gift)}<br>About Muhilan: ${esc(e.about||"—")}<br>Song: ${esc(e.song||"—")}<br>Unakku naan yaaru: ${esc(e.who||"—")}<br>Favourite person: ${esc(e.favouritePerson||"—")}<br>Likes: ${esc((e.likes||[]).join(", ")||"—")}<br>Message: ${esc(e.message||"—")}${e.voice&&e.voice.startsWith("data:audio")?`<br><audio controls src="${esc(e.voice)}" style="width:100%;margin-top:6px"></audio>`:""}<div style="margin-top:8px"><button class="btn alt del" data-id="${e.id}" style="min-height:36px;padding:6px 12px">Delete</button></div></div>`).join(""):'<p class="muted">Nothing here yet. Entries appear after someone finishes the questions in this browser.</p>';
+document.querySelectorAll(".del").forEach(b=>b.onclick=()=>{if(b.dataset.s){setE(getE().filter(e=>String(e.id)!==b.dataset.id));render()}else{b.dataset.s=1;b.textContent="Tap again to delete"}})}
+const noVoice=()=>getE().map(({voice,...r})=>r);
+$("exJ").onclick=()=>{outTxt=JSON.stringify(noVoice(),null,2);$("out").textContent=outTxt;$("out").classList.remove("hidden")};
+$("exC").onclick=()=>{const k=["name","giftForMuhilan","gift","about","song","who","favouritePerson","likes","message","createdAt"];outTxt=[k.join(",")].concat(noVoice().map(e=>k.map(h=>'"'+String(Array.isArray(e[h])?e[h].join("; "):e[h]??"").replace(/"/g,'""')+'"').join(","))).join("\n");$("out").textContent=outTxt;$("out").classList.remove("hidden")};
+$("cpOut").onclick=e=>{if(!outTxt)$("exJ").click();copy(outTxt,e.currentTarget)};
+$("clr").onclick=e=>{const b=e.currentTarget;if(b.dataset.s){try{localStorage.removeItem(KEY)}catch{}b.dataset.s="";b.textContent="Delete all";render()}else{b.dataset.s=1;b.textContent="Tap again to delete everything"}};
+</script>
+</body>
+</html>
